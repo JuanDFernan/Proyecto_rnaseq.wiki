@@ -6,6 +6,15 @@ Por Juan Diego Fernández, Edgar Pardo y Juan Pablo Madrid.
 
 # 1. Análisis de Calidad. 
 
+Inicialmente se realizó el análisis de calidad utilizando [FastQC](https://github.com/s-andrews/FastQC), el script utilizado puede ser encontrado en los archivos de este repositorio.
+
+```
+module load fastqc/0.11.7    
+
+fastqc  unfixrm*
+```
+
+
 
 
 
