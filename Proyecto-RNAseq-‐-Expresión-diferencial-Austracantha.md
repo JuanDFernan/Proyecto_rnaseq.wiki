@@ -13,7 +13,7 @@ module load fastqc/0.11.7
 
 fastqc  unfixrm*
 ```
-
+El código presentado corresponde al codigo final utilizado, FastQC fue utilizado en dos momentos del análisis, antes y después de hacer l filtrado de lecturas contaminantes y la remoción de adaptadores, procedimientos explicados más adelante.  
 
 
 
