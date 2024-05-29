@@ -56,3 +56,30 @@ Para la eliminación de lecturas contaminantes se descargó la base de datos de 
 wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SILVA_138.1_LSUParc_tax_silva.fasta.gz
 wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SILVA_138.1_SSUParc_tax_silva.fasta.gz
 ```
+
+Posteriormente se creó una base de datos con las lecturas contaminantes: 
+```
+
+
+```
+Y se alinearon los transcritos con esta base de datos: 
+```
+
+
+```
+
+# 3. Ensamblaje 
+
+Se realizó un ensamblaje de novo con Trinity con el siguiente script
+
+```
+
+
+```
+
+
+
+
+
+
+
