@@ -30,7 +30,7 @@ do
 done
 
 ```
-Posteriormente al rcorrector se removieron los kmers con el siguiente script de python 
+Posteriormente al rcorrector se removieron los kmers con el siguiente script de [python](https://github.com/JuanDFernan/Proyecto_rnaseq/blob/main/python.sh): 
 
 ```
 module load python/2.7.10
