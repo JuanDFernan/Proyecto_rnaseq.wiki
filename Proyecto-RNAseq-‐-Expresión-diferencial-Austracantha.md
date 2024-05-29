@@ -30,6 +30,13 @@ do
 done
 
 ```
+Posteriormente al rcorrector se removieron los kmers con el siguiente script de python 
 
+```
+module load python/2.7.10
+python2 /opt/ohpc/pub/apps/TranscriptomeAssemblyTools/FilterUncorrectabledPEfastq.py \
+-1 G1_A_W3_22HWF7LT3_CCTCTACATG-GATACCTCCT_L006_R1.cor_trimmed.fq.gz -2 G1_A_W3_22HWF7LT3_CCTCTACATG-GATACCTCCT_L006_R2.cor_trimmed.fq.gz
+```
+## 2.2 
  
 
