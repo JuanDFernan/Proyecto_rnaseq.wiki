@@ -13,9 +13,23 @@ module load fastqc/0.11.7
 
 fastqc  unfixrm*
 ```
-El código presentado para el  [FastQC](https://github.com/JuanDFernan/Proyecto_rnaseq/blob/main/sc_fastqc.sh) corresponde al utilizado finalmente, FastQC fue realizado en dos momentos del análisis, antes y después de hacer el filtrado de lecturas contaminantes y la remoción de adaptadores, procedimientos explicados más adelante. 
+El código presentado para el [FastQC](https://github.com/JuanDFernan/Proyecto_rnaseq/blob/main/sc_fastqc.sh) corresponde al utilizado finalmente, FastQC fue realizado en dos momentos del análisis, antes y después de hacer el filtrado de lecturas contaminantes y la remoción de adaptadores, procedimientos explicados más adelante. 
 
+# 2. Limpieza de las muestras 
+## 2.1 Remoción k-mers 
+Se realizó una remoción de k-mers con rcorrector, se realizó un loop para esto:
+```
+folder="/home/class.fs/data/juan_fernandez/proyecto_RNA"
+for file_R1 in "$folder"/G1_A_B1_22HWF7LT3_ACTTCAAGCG-GAACCATGAA_L006_R1.fastq.gz \
+                "$folder"/G1_A_B2_22HWF7LT3_TCAGAAGGCG-GGCCATCATA_L006_R1.fastq.gz \
+                "$folder"/G1_A_W2_22HWF7LT3_TTGGAATTCC-ACGTCAATAC_L006_R1.fastq.gz \
+                "$folder"/G1_A_W3_22HWF7LT3_CCTCTACATG-GATACCTCCT_L006_R1.fastq.gz
+do
+    file_R2="${file_R1/_R1/_R2}"
+    run_rcorrector.pl -t 10 -1 "$file_R1" -2 "$file_R2" -od filtered_reads
+done
 
-
+```
 
  
+
