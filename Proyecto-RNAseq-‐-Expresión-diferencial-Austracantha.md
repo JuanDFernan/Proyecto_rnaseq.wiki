@@ -37,6 +37,16 @@ module load python/2.7.10
 python2 /opt/ohpc/pub/apps/TranscriptomeAssemblyTools/FilterUncorrectabledPEfastq.py \
 -1 G1_A_W3_22HWF7LT3_CCTCTACATG-GATACCTCCT_L006_R1.cor_trimmed.fq.gz -2 G1_A_W3_22HWF7LT3_CCTCTACATG-GATACCTCCT_L006_R2.cor_trimmed.fq.gz
 ```
-## 2.2 
+## 2.2 Remoción Adaptadores
+
+Luego de la remoción de Kmers, se eliminaron los adaptadores con [TrimGalore](https://github.com/JuanDFernan/Proyecto_rnaseq/blob/main/corrido_trim.sh)
+```
+module load conda/4.9.2
+
+source activate /datacnmat01/biologia/biologia.evolutiva/usuarios/class.fs/.conda/envs/ipyrad
+
+trim_galore --cores 12 --phred33 --output_dir /datacnmat01/biologia/biologia.evolutiva/usuarios/class.fs/juan_fernandez/proyecto_RNA/filtered_reads --length 36 -q 5 --stringency 1 -e 0.1 *.cor.fq.gz
+
+```
  
 
