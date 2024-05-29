@@ -49,4 +49,10 @@ trim_galore --cores 12 --phred33 --output_dir /datacnmat01/biologia/biologia.evo
 
 ```
  
+## 2.3 Filtrado lecturas contaminantes 
 
+Para la eliminación de lecturas contaminantes se descargó la base de datos de silva: 
+```
+wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SILVA_138.1_LSUParc_tax_silva.fasta.gz
+wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SILVA_138.1_SSUParc_tax_silva.fasta.gz
+```
