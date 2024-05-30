@@ -57,10 +57,9 @@ wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SI
 wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SILVA_138.1_SSUParc_tax_silva.fasta.gz
 ```
 
-Posteriormente se creó una base de datos con las lecturas contaminantes: 
+Posteriormente se concatenaron las secuencicias y se creó una base de datos con las lecturas contaminantes utilizando bowtie: 
 ```
-
-
+bowtie2-build contaminantes.fasta lecturas_contaminantes
 ```
 Y se alinearon los transcritos con esta base de datos: 
 ```
