@@ -147,9 +147,6 @@ plotMDS(y, col = colores[group], pch = 8,
         ylab = "Eje Y")
 legend("bottomleft", legend = levels(group), pch = 8, col = colores, title = "Grupos") # Leyenda en la esquina inferior izquierda
 dev.off()
-
-
-
 ```
 ## Heatmap
 Para el heatmap corrimos el siguiente código:
@@ -171,7 +168,6 @@ dim(highly_variable_lcpm)
 pdf("heatmap.pdf")
 heatmap.2(highly_variable_lcpm, trace = "none", main = "Top 100 genes más variables entre muestras", key = FALSE, col = heat.colors(10))
 dev.off()
-
 ```
 
 
