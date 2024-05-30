@@ -81,6 +81,14 @@ Se realizó un ensamblaje de novo con Trinity con el siguiente script
 
 Para la visualización de los datos se utilizó el software R ya que este contiene los paquetes necesarios para la realización de los gráficos que permiten hacer las comparaciones de la matriz de datos.
 
+Primeramente cargamos los paquetes necesarios para crear los gráficos:
+
+```
+library("ggplot2")
+library(gridExtra)
+
+```
+
 ## Volcanoplots
 Para los volcanoplots se utilizó el siguiente script:
 
@@ -88,10 +96,23 @@ Para los volcanoplots se utilizó el siguiente script:
 
 
 ```
-## Análisis multidimensional (NMDS)
+## Análisis escalamiento multidimensional (NMDS)
 El PCA o NMDS se obtuvo a partir de este script:
 
 ```
+Se le asignan colores a cada ecotipo:
+colores <- c("black","grey","darkblue", "brown")
+
+Gráfico:
+
+pdf("plotMDS_2.pdf")
+plotMDS(y, col = colores[group], pch = 8, 
+        main = "Gráfico de Análisis MDS",
+        xlab = "Eje X",
+        ylab = "Eje Y")
+legend("bottomleft", legend = levels(group), pch = 8, col = colores, title = "Grupos") # Leyenda en la esquina inferior izquierda
+dev.off()
+
 
 
 ```
