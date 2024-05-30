@@ -59,12 +59,14 @@ wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SI
 
 Posteriormente se concatenaron las secuencicias y se creó una base de datos con las lecturas contaminantes utilizando bowtie: 
 ```
-bowtie2-build contaminantes.fasta lecturas_contaminantes
+bowtie2-build contaminantes.fasta transcriptoma_index
 ```
 Y se alinearon los transcritos con esta base de datos: 
 
 ```
-
+module load  bowtie2/2.4.4
+bowtie2 --quiet --very-sensitive-local --phred33  -x transcriptoma_index -1 G1_A_B1_22HWF7LT3_L006_R1.cor_trimmed.fq.gz -2 G1_A_B1_22HWF7LT3_L006_R2.cor_trimmed.fq.gz --threads 6 --met-file bowtie2_metrics.txt --al-conc-gz blacklist_paired_aligned.fq.gz --un-conc-gz blacklist_paired_unaligned.fq.gz --al-gz blacklist_unpaired_aligned.fq.gz \
+--un-gz blacklist_unpaired_unaligned.fq.gz
 
 ```
 
@@ -73,8 +75,13 @@ Y se alinearon los transcritos con esta base de datos:
 Se realizó un ensamblaje de novo con Trinity con el siguiente script
 
 ```
+module load conda
+source activate /datacnmat01/biologia/biologia.evolutiva/fabianc.salgado/POCtrinity/
+module load perl/5.32.0
 
-
+Trinity --seqType fq --SS_lib_type RF --max_memory 10G --CPU 8 \
+--min_contig_length 2000 --left ./*R1.cor_trimmed.fq --right ./*R2.cor_trimmed.fq \
+--output ./trinity_out
 ```
 
 # 4. Expresión diferencial
