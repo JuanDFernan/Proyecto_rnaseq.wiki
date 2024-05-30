@@ -59,14 +59,11 @@ wget https://www.arb-silva.de/fileadmin/silva_databases/release_138_1/Exports/SI
 
 Posteriormente se concatenaron las secuencicias y se creó una base de datos con las lecturas contaminantes utilizando bowtie: 
 ```
-bowtie2-build contaminantes.fasta transcriptome_index
+bowtie2-build contaminantes.fasta lecturas_contaminantes
 ```
 Y se alinearon los transcritos con esta base de datos: 
 
 ```
-module load  bowtie2/2.4.4
-bowtie2 --quiet --very-sensitive-local --phred33  -x transcriptoma_index -1 G1_A_B1_22HWF7LT3_L006_R1.cor_trimmed.fq.gz -2 G1_A_B1_22HWF7LT3_L006_R2.cor_trimmed.fq.gz --threads 6 --met-file bowtie2_metrics.txt --al-conc-gz blacklist_paired_aligned.fq.gz --un-conc-gz blacklist_paired_unaligned.fq.gz --al-gz blacklist_unpaired_aligned.fq.gz \
---un-gz blacklist_unpaired_unaligned.fq.gz
 
 
 ```
@@ -80,6 +77,9 @@ Se realizó un ensamblaje de novo con Trinity con el siguiente script
 
 ```
 
+# 4. Expresión diferencial
+
+Para la visualización de los datos se utilizó el software R ya que este contiene los paquetes necesarios para la realización de los gráficos que permiten hacer las comparaciones de la matriz de datos.
 
 
 
