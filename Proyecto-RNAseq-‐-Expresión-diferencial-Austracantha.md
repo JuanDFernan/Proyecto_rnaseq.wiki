@@ -81,6 +81,28 @@ Se realizó un ensamblaje de novo con Trinity con el siguiente script
 
 Para la visualización de los datos se utilizó el software R ya que este contiene los paquetes necesarios para la realización de los gráficos que permiten hacer las comparaciones de la matriz de datos.
 
+## Volcanoplots
+Para los volcanoplots se utilizó el siguiente script:
+
+```
+
+
+```
+## Análisis multidimensional (NMDS)
+El PCA o NMDS se obtuvo a partir de este script:
+
+```
+
+
+```
+## Heatmap
+Para el heatmap corrimos el siguiente código:
+
+```
+
+
+```
+
 
 
 
