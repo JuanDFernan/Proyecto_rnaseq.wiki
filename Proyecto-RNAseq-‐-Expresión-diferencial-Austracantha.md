@@ -93,15 +93,43 @@ Primeramente cargamos los paquetes necesarios para crear los gráficos:
 ```
 library("ggplot2")
 library(gridExtra)
-
 ```
 
 ## Volcanoplots
 Para los volcanoplots se utilizó el siguiente script:
 
 ```
+X6 <-ggplot(data = base_B1_B2, aes(x=base_B1_B2$logFC, y=-log10(base_B1_B2$PValue), col = base_B1_B2$diffexpressed)) + geom_vline(xintercept = c(-1,1), col ="black", linetype = "dashed") +  geom_hline(yintercept = 1.30103, col ="black", linetype = "dashed") +geom_point() + scale_color_manual(values = c("red", "black", "darkgreen"))+ labs(color = "Expresión", x = "logFC", y="-log10P-value") +ggtitle("Expresión diferencial B1 vs B2")
+base_B1_B2$diffexpressed <- "No"
+base_B1_B2$diffexpressed[base_B1_B2$logFC > 1 & base_B1_B2$PValue<0.05] <- "UP"
+base_B1_B2$diffexpressed[base_B1_B2$logFC < -1 & base_B1_B2$PValue<0.05] <- "Down"
 
+View(base_B1_B2)
+x1 <- ggplot(data = base_B1_W2, aes(x=base_B1_W2$logFC, y=-log10(base_B1_W2$PValue), col = base_B1_W2$diffexpressed)) + geom_vline(xintercept = c(-1,1), col ="black", linetype = "dashed") +  geom_hline(yintercept = 1.30103, col ="black", linetype = "dashed") +geom_point() + scale_color_manual(values = c("red", "black", "darkgreen"))+ labs(color = "Expresión", x = "logFC", y="-log10P-value") +ggtitle("Expresión diferencial B1 vs W2")
+base_B1_W2$diffexpressed <- "No"
+base_B1_W2$diffexpressed[base_B1_W2$logFC > 1 & base_B1_W2$PValue<0.05] <- "UP"
+base_B1_W2$diffexpressed[base_B1_W2$logFC < -1 & base_B1_W2$PValue<0.05] <- "Down"
 
+x2 <- ggplot(data = base_B1_W3, aes(x=base_B1_W3$logFC, y=-log10(base_B1_W3$PValue), col = base_B1_W3$diffexpressed)) + geom_vline(xintercept = c(-1,1), col ="black", linetype = "dashed") +  geom_hline(yintercept = 1.30103, col ="black", linetype = "dashed") +geom_point() + scale_color_manual(values = c("red", "black", "darkgreen"))+ labs(color = "Expresión", x = "logFC", y="-log10P-value") +ggtitle("Expresión diferencial B1 vs W3")
+base_B1_W3$diffexpressed <- "No"
+base_B1_W3$diffexpressed[base_B1_W3$logFC > 1 & base_B1_W3$PValue<0.05] <- "UP"
+base_B1_W3$diffexpressed[base_B1_W3$logFC < -1 & base_B1_W3$PValue<0.05] <- "Down"
+
+x3 <- ggplot(data = base_B2_W2, aes(x=base_B2_W2$logFC, y=-log10(base_B2_W2$PValue), col = base_B2_W2$diffexpressed)) + geom_vline(xintercept = c(-1,1), col ="black", linetype = "dashed") +  geom_hline(yintercept = 1.30103, col ="black", linetype = "dashed") +geom_point() + scale_color_manual(values = c("red", "black", "darkgreen"))+ labs(color = "Expresión", x = "logFC", y="-log10P-value") +ggtitle("Expresión diferencial B2 vs W2")
+base_B2_W2$diffexpressed <- "No"
+base_B2_W2$diffexpressed[base_B2_W2$logFC > 1 & base_B2_W2$PValue<0.05] <- "UP"
+base_B2_W2$diffexpressed[base_B2_W2$logFC < -1 & base_B2_W2$PValue<0.05] <- "Down"
+
+x4 <- ggplot(data = base_B2_W3, aes(x=base_B2_W3$logFC, y=-log10(base_B2_W3$PValue), col = base_B2_W3$diffexpressed)) + geom_vline(xintercept = c(-1,1), col ="black", linetype = "dashed") +  geom_hline(yintercept = 1.30103, col ="black", linetype = "dashed") +geom_point() + scale_color_manual(values = c("red", "black", "darkgreen"))+ labs(color = "Expresión", x = "logFC", y="-log10P-value") +ggtitle("Expresión diferencial B2 vs W3")
+base_B2_W3$diffexpressed <- "No"
+base_B2_W3$diffexpressed[base_B2_W3$logFC > 1 & base_B2_W3$PValue<0.05] <- "UP"
+base_B2_W3$diffexpressed[base_B2_W3$logFC < -1 & base_B2_W3$PValue<0.05] <- "Down"
+
+x5 <- ggplot(data = base_W2_W3, aes(x=base_W2_W3$lognuevo, y=-log10(base_W2_W3$PValue), col = base_W2_W3$diffexpressed)) + geom_vline(xintercept = c(-1,1), col ="black", linetype = "dashed") +  geom_hline(yintercept = 1.30103, col ="black", linetype = "dashed") +geom_point() + scale_color_manual(values = c("red", "black", "darkgreen"))+ labs(color = "Expresión", x = "logFC", y="-log10P-value") +ggtitle("Expresión diferencial W2 vs W3")
+base_W2_W3$diffexpressed <- "No"
+base_W2_W3$diffexpressed[base_W2_W3$lognuevo > 1 & base_W2_W3$PValue<0.05] <- "UP"
+base_W2_W3$diffexpressed[base_W2_W3$lognuevo < -1 & base_W2_W3$PValue<0.05] <- "Down"
+grid.arrange(X6, x1, x2, x3, x4, x5)
 ```
 ## Análisis escalamiento multidimensional (NMDS)
 El PCA o NMDS se obtuvo a partir de este script:
@@ -127,7 +155,22 @@ dev.off()
 Para el heatmap corrimos el siguiente código:
 
 ```
+logcounts <- cpm(y, log = TRUE)
 
+Calculamos la varianza para cada transcrito:
+var_genes <- apply(logcounts, 1, var)
+
+Seleccionamos los 100 genes más variables:
+select_var <- names(sort(var_genes, decreasing = TRUE))[1:100]
+
+Elegimos solo los genes altamente variables:
+highly_variable_lcpm <- logcounts[select_var,]
+
+Heatmap:
+dim(highly_variable_lcpm)
+pdf("heatmap.pdf")
+heatmap.2(highly_variable_lcpm, trace = "none", main = "Top 100 genes más variables entre muestras", key = FALSE, col = heat.colors(10))
+dev.off()
 
 ```
 
