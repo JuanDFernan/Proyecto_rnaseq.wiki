@@ -62,6 +62,7 @@ Posteriormente se concatenaron las secuencicias y se creó una base de datos con
 bowtie2-build contaminantes.fasta lecturas_contaminantes
 ```
 Y se alinearon los transcritos con esta base de datos: 
+
 ```
 
 
